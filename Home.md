@@ -1,5 +1,3 @@
-**Identify, annotate and catalogue fish in underwater photographs.**
-
 <img src="https://github.com/davewalker5/ReefTag/blob/main/diagrams/main-window.png" alt="ReefTag Main Window" width="100%">
 
 _ReefTag_ is a small Python desktop application for examining underwater photographs and recording the fish visible in them. It combines an image viewer, point annotations and a reusable species catalogue in a single interface.
