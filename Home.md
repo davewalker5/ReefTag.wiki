@@ -33,7 +33,7 @@ Markers identify individual observations, not just species - two Moorish idols i
 ## Wiki contents
 
 - **[[Installation and Development Environment|Installation-and-Development-Environment]]** — obtain the project, create a virtual environment, configure SQLite and run the application
-- **[[Using ReefTag|Using-ReefTag]]** — illustrated guide to the complete user workflow
+- **[[User Guide|User-Guide]]** — illustrated guide to the complete user workflow
 - **[[Database Schema|Database-Schema]]** — entities, relationships, image identity and migration management
 
 For defects and suggestions, use the repository's [GitHub Issues](https://github.com/davewalker5/ReefTag/issues) page.
