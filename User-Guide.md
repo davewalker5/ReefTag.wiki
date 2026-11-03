@@ -2,7 +2,7 @@ _ReefTag_ provides a single workspace in which to browse underwater photographs,
 
 <img src="https://github.com/davewalker5/ReefTag/blob/main/diagrams/main-window.png" alt="ReefTag Main Window" width="100%">
 
-## 1. The Main Window
+## The Main Window
 
 The window is divided into three main areas:
 
@@ -12,7 +12,7 @@ The window is divided into three main areas:
 
 The status bar at the bottom provides brief feedback, such as confirmation when an identification is saved.
 
-## 2. Choose a Folder and Browse Photographs
+## Choose a Folder and Browse Photographs
 
 1. Select **Choose Folder…**
 2. Choose a local folder containing still photographs
@@ -23,7 +23,7 @@ _ReefTag_ recognises PNG and JPEG files (`.png`, `.jpg`, `.jpeg`, regardless of 
 
 Each file's size is displayed in MiB. A tick in the first column indicates that the image already has recorded identifications; hovering over the indicator shows the tag count.
 
-## 3. Examine an Image
+## Examine an Image
 
 The controls beneath the preview help you inspect fish without altering the photograph:
 
@@ -38,7 +38,7 @@ The coordinates of saved fish markers are anchored to the original image, so zoo
 
 Switching to a different image resets brightness and zoom. Refreshing the currently selected image preserves those adjustments.
 
-## 4. Identify a Fish
+## Identify a Fish
 
 1. Select an image
 2. Click the position of the fish you want to record
@@ -52,7 +52,7 @@ Image marker numbers identify individual annotations, not species. For example, 
 
 <img src="https://github.com/davewalker5/ReefTag/blob/main/diagrams/species-identification-details.png" alt="Species Identification Dialog" width="100%">
 
-## 5. Review, Change or Delete an Identification
+## Review, Change or Delete an Identification
 
 To review an existing identification, click its numbered marker. The editing dialog allows the recorded species to be changed, or the identification to be deleted with confirmation.
 
@@ -62,13 +62,13 @@ Deleting one identification does not delete its species from the shared catalogu
 
 The original image remains untouched throughout.
 
-## 6. Record the Footage Date
+## Record the Footage Date
 
 Use _Footage Date_ beneath the preview to associate the photograph with its original recording date. This refers to the date the footage was captured, **not** the date you made the identification.
 
 The date is stored with the image record in the observations database. Check the displayed value when moving between images or working with footage captured on different days.
 
-## 7. Saved Observations and Session Restoration
+## Saved Observations and Session Restoration
 
 When an identification is saved, _ReefTag_ writes the observation to its SQLite database. Reopening the photograph displays its previously saved markers and identification rows.
 
