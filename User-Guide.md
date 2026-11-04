@@ -23,6 +23,8 @@ _ReefTag_ recognises PNG and JPEG files (`.png`, `.jpg`, `.jpeg`, regardless of 
 
 Each file's size is displayed in MiB. A tick in the first column indicates that the image already has recorded identifications; hovering over the indicator shows the tag count.
 
+An asterisk in the second column indicates that the image has been flagged for further examination. Click the column to turn it the flag on and again to turn it off.
+
 ## Examine an Image
 
 The controls beneath the preview help you inspect fish without altering the photograph:
