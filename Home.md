@@ -6,29 +6,31 @@ The application grew out of an October 2026 visit to the Maldives and the subseq
 
 > Which fish are visible in a still image, and where are they?
 
-It is deliberately human-operated and does not automatically detect or identify fish. You make the identification; the application records the species and location for future reference.
+It is deliberately human-operated and does not automatically detect or identify fish. You make the identification; the application records the species and location for future reference. If you cannot identify a fish immediately, you can mark its location as unknown and return to it later.
 
 ## What can ReefTag do?
 
 - Open a local folder of PNG or JPEG photographs and browse the images
 - Inspect details using preview-only brightness adjustment, zoom and panning
-- Click individual fish to add numbered location markers
+- Click individual fish to add numbered markers for identified fish, or red question-mark markers for fish not yet identified
 - Assign existing species or add new common and scientific names
-- Review, edit and delete identifications
+- Review, edit and delete identifications, and convert unknown markers into identified fish when a species is established
 - Switch between identifications in the current photograph and the shared species catalogue
 - Associate photographs with their original footage date
-- See which images have already been tagged
+- See which images have already been tagged, and flag images that need further examination
+- Automatically flag images containing unknown fish for further examination until their unknown markers have been resolved or removed
 - Save observations to a local SQLite database and resume work between sessions
 
 ## A typical workflow
 
 1. Choose a folder containing photographs
 2. Select an image and adjust its preview if needed
-3. Click a fish, then select or enter its species
-4. Repeat for other individuals in the photograph
-5. Continue through the folder. Saved annotations appear when an image is revisited
+3. Click a fish, then select or enter its species. If you cannot identify it, choose **Unknown** to mark its position for later investigation
+4. Repeat for other individuals in the photograph, including any that remain unidentified
+5. Return to unknown markers when you have more information and either identify or delete them
+6. Continue through the folder. Saved annotations, including unknown markers, appear when an image is revisited
 
-Markers identify individual observations, not just species - two Moorish idols in the same photograph can have two numbered markers referencing the same species record.
+Markers identify individual observations, not just species — two Moorish idols in the same photograph can have two numbered markers referencing the same species record. Unknown fish are shown with unnumbered red question marks and automatically keep the photograph flagged for **Further Examination**.
 
 ## Wiki contents
 
