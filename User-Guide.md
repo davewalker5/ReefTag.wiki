@@ -60,10 +60,10 @@ Image marker numbers identify individual annotations, not species. For example, 
 
 You do not need to know the species before recording where a fish appears in an image.
 
-1. Click the fish in the image preview, just as you would for an ordinary identification.
-2. In the **Species Identification Details** dialog, select **Unknown** (between **Cancel** and **OK**).
-3. ReefTag saves an unknown marker at the clicked location and displays it as a **red question mark**, without a number.
-4. The image is automatically flagged for **Further Examination**.
+1. Click the fish in the image preview, just as you would for an ordinary identification
+2. In the **Species Identification Details** dialog, select **Unknown** (between **Cancel** and **OK**)
+3. ReefTag saves an unknown marker at the clicked location and displays it as a **red question mark**, without a number
+4. The image is automatically flagged for **Further Examination**
 
 Unknown markers are saved with the image and reappear when you load it again. You can therefore continue working through a folder without losing the positions of fish you want to identify later.
 
