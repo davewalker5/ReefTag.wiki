@@ -16,6 +16,7 @@ It is deliberately human-operated and does not automatically detect or identify 
 - Assign existing species or add new common and scientific names
 - Review, edit and delete identifications, and convert unknown markers into identified fish when a species is established
 - Switch between identifications in the current photograph and the shared species catalogue
+- Filter the photograph list by a species in the catalogue to find and browse images containing that species
 - Associate photographs with their original footage date
 - See which images have already been tagged, and flag images that need further examination
 - Automatically flag images containing unknown fish for further examination until their unknown markers have been resolved or removed
@@ -28,9 +29,12 @@ It is deliberately human-operated and does not automatically detect or identify 
 3. Click a fish, then select or enter its species. If you cannot identify it, choose **Unknown** to mark its position for later investigation
 4. Repeat for other individuals in the photograph, including any that remain unidentified
 5. Return to unknown markers when you have more information and either identify or delete them
-6. Continue through the folder. Saved annotations, including unknown markers, appear when an image is revisited
+6. Use the filter icon beside a species in the _All Species_ table to show only photographs containing an identification of that species; browse the matching photographs and click the icon again to clear the filter
+7. Continue through the folder. Saved annotations, including unknown markers, appear when an image is revisited
 
 Markers identify individual observations, not just species — two Moorish idols in the same photograph can have two numbered markers referencing the same species record. Unknown fish are shown with unnumbered red question marks and automatically keep the photograph flagged for **Further Examination**.
+
+Species filtering remains active as you select different photographs, but is cleared when _ReefTag_ is restarted.
 
 ## Wiki contents
 
