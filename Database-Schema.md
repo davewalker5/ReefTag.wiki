@@ -6,7 +6,7 @@ _ReefTag_ stores image references, species and individual fish identifications i
 
 The model contains three principal entities:
 
-- **IMAGE**: a photograph for which observations are stored, including its footage date
+- **IMAGE**: a photograph with saved observations or examination status, including its footage date
 - **SPECIES**: a reusable species-catalogue entry, with common and scientific names
 - **IDENTIFICATION**: one identified fish at a recorded position within one photograph
 
@@ -14,11 +14,12 @@ An `IMAGE` can have many `IDENTIFICATION` records, and a `SPECIES` can be referr
 
 ## IMAGE
 
-| Field  | Meaning                                                                                       |
-| ------ | --------------------------------------------------------------------------------------------- |
-| `id`   | SQLite-generated integer primary ke.                                                          |
-| `Name` | Filename, **including extension**; used as the image's identity                               |
-| `Date` | Original footage date, recorded as a date value (ISO `YYYY-MM-DD` was specified in the brief) |
+| Field                | Meaning                                                                                       |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| `id`                 | SQLite-generated integer primary ke.                                                          |
+| `Name`               | Filename, **including extension**; used as the image's identity                               |
+| `Date`               | Original footage date, recorded as a date value (ISO `YYYY-MM-DD` was specified in the brief) |
+| `FurtherExamination` | 0 or 1, indicating whether the image has been flagged for further examination                 |
 
 **Important:** The applications stores *only the filename*. Matching filenames in different folders therefore refer to the same `IMAGE` record. This simplifies the model but requires unique filenames for distinct photographs that should not share observations.
 
@@ -58,8 +59,8 @@ Coordinates are stored against the original photograph, not the size or position
 
 The intended relationships are:
 
-| Relationship                 | Cardinality | Purpose                                          |
-| ---------------------------- | ----------- | ------------------------------------------------ |
+| Relationship                 | Cardinality | Purpose                                         |
+| ---------------------------- | ----------- | ----------------------------------------------- |
 | `IMAGE` → `IDENTIFICATION`   | One to many | A photograph may contain several annotated fish |
 | `SPECIES` → `IDENTIFICATION` | One to many | One species may appear in many observations     |
 
