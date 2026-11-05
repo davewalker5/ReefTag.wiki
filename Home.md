@@ -23,6 +23,7 @@ It is deliberately human-operated and does not automatically detect or identify 
 - See which images have already been tagged, and flag images that need further examination
 - Automatically flag images containing unknown fish for further examination until their unknown markers have been resolved or removed
 - Save observations to a local SQLite database and resume work between sessions
+- Recover image references after a folder moves
 - Transfer identified species and sightings for a selected date to an existing _Nature Recorder_ database, avoiding duplicate sightings
 
 ## A typical workflow
@@ -50,6 +51,7 @@ The transfer creates one sighting per species, location and day, not one sightin
 
 - **[[Installation and Development Environment|Installation-and-Development-Environment]]** — obtain the project, create a virtual environment, configure SQLite and run the application
 - **[[User Guide|User-Guide]]** — illustrated guide to the complete image-identification workflow
+- **[[Folder Mapping and Image Path Recovery|Folder-Mapping-and-Image-Path-Recovery]]** — reconnect observations to moved folders, or postpone recovery safely
 - **[[Nature Recorder Transfer|Nature-Recorder-Transfer]]** — transfer identified species and sightings to Nature Recorder from the command line
 - **[[Database Schema|Database-Schema]]** — entities, relationships, image identity and migration management
 
