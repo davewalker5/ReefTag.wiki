@@ -116,8 +116,8 @@ The application does _not_ store copies of the photographs in the database. Movi
 
 ### Full Paths Identify Images
 
-An image is identified by its full path, including its filename and extension so, for example, two different folders containing `image.png` have separate annotations, unknown markers, Further Examination status and footage dates.
+An image is identified by its full path, including its filename and extension so, for example, two different folders containing `image.png` have separate annotations, unknown markers, further examination status and footage dates.
 
-If a folder is moved, renamed or disconnected, ReefTag offers _Folder Mapping_ at startup. You can select a replacement location or skip it and continue working. _Choose Tools → Check Image Paths_ to repeat the check manually. See [[Folder Mapping and Image Path Recovery|Folder-Mapping-and-Image-Path-Recovery]] for validation, navigation and recovery details.
+If a folder is moved, renamed or disconnected, ReefTag offers _Folder Mapping_ at startup. You can select a replacement location or skip it and continue working. Choose _Tools → Check Image Paths_ to repeat the check manually. See [[Folder Mapping and Image Path Recovery|Folder-Mapping-and-Image-Path-Recovery]] for validation, navigation and recovery details.
 
 For setup information, see [[Installation and Development Environment|Installation-and-Development-Environment]]. For how observations are stored, see [[Database Schema|Database-Schema]].
