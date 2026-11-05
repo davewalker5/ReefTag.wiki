@@ -114,8 +114,10 @@ _ReefTag_ also remembers your last folder and successfully loaded image, where t
 
 The application does _not_ store copies of the photographs in the database. Moving, renaming or deleting the image files can affect your ability to view them again.
 
-### Important: Filenames Identify Images
+### Full Paths Identify Images
 
-An image database record is identified by its filename, including extension, not by its complete folder path. Consequently, two different folders containing `frame001.png` refer to the same image record and may share annotations, unknown markers, Further Examination status and footage-date data. Use unique filenames across image collections where you want to keep observations separate.
+An image is identified by its full path, including its filename and extension so, for example, two different folders containing `image.png` have separate annotations, unknown markers, Further Examination status and footage dates.
+
+If a folder is moved, renamed or disconnected, ReefTag offers _Folder Mapping_ at startup. You can select a replacement location or skip it and continue working. _Choose Tools → Check Image Paths_ to repeat the check manually. See [[Folder Mapping and Image Path Recovery|Folder-Mapping-and-Image-Path-Recovery]] for validation, navigation and recovery details.
 
 For setup information, see [[Installation and Development Environment|Installation-and-Development-Environment]]. For how observations are stored, see [[Database Schema|Database-Schema]].
