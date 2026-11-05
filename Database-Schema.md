@@ -18,11 +18,11 @@ An `IMAGE` can have many `IDENTIFICATION` and `PENDING_IDENTIFICATION` records. 
 | Field                | Meaning                                                                                       |
 | -------------------- | --------------------------------------------------------------------------------------------- |
 | `id`                 | SQLite-generated integer primary key                                                          |
-| `Name`               | Filename, **including extension**; used as the image's identity                               |
+| `Name`               | Resolved absolute image path, **including filename and extension**; the image's identity       |
 | `Date`               | Original footage date, recorded as a date value (ISO `YYYY-MM-DD` was specified in the brief) |
 | `FurtherExamination` | 0 or 1, indicating whether the image has been flagged for further examination                 |
 
-**Important:** The application stores *only the filename*. Matching filenames in different folders therefore refer to the same `IMAGE` record. This simplifies the model but requires unique filenames for distinct photographs that should not share observations.
+Photographs with matching filenames in different folders have separate `IMAGE` records.
 
 Adding a pending identification sets `FurtherExamination` to `1`. An image with one or more pending identifications cannot have this flag switched off through the UI. Once no pending identifications remain, the flag can again be changed manually. Clearing the last pending identification restores manual control of the flag; automatic clearing is not part of the documented behaviour.
 
