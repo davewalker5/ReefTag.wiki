@@ -50,8 +50,6 @@ export REEFTAG_DB_PATH="$HOME/Documents/ReefTag/ReefTag.sqlite3"
 
 Pending yoyo migrations are applied automatically on startup and the database path's parent directory must be writable. Keep a backup of an existing database before upgrading or changing schema versions.
 
-The database records observations, not copies of the photograph files. The configured file path is unrelated to the image folder selected within the application.
-
 ## Run the Application
 
 ```bash
