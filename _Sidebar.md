@@ -5,4 +5,5 @@
 - [[User Guide|User-Guide]]
 - [[Folder Mapping and Image Path Recovery|Folder-Mapping-and-Image-Path-Recovery]]
 - [[Nature Recorder Transfer|Nature-Recorder-Transfer]]
+- [[Importing and Exporting Data|Importing-and-Exporting-Data]]
 - [[Database Schema|Database-Schema]]
