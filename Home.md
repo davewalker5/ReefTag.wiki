@@ -18,13 +18,9 @@ It is deliberately human-operated and does not automatically detect or identify 
 - Assign existing species or add new common and scientific names, with an optional species category
 - Maintain categories and edit the names and category assigned to catalogue species
 - Review, edit and delete identifications, and convert unknown markers into identified fish when a species is established
-- Switch between identifications in the current image and the shared species catalogue
 - Filter the image list by a species in the catalogue to find and browse images containing that species
-- Set a default footage date for each folder, reuse it for new image records and override it for individual images
 - See which images have already been tagged, and flag images that need further examination
-- Automatically flag images containing unknown fish for further examination until their unknown markers have been resolved or removed
-- Save observations to a local SQLite database and resume work between sessions
-- Recover image references and their associated folder-default dates after a folder moves
+- Automatically flag images containing unknown fish for further examination
 - Transfer species categories, identified species and sightings for a selected date to an existing _Nature Recorder_ database, avoiding duplicate sightings
 
 ## A Typical Workflow
