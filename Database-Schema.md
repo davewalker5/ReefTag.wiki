@@ -5,15 +5,16 @@ _ReefTag_ stores image references, species, identified species and locations of 
 <img src="https://github.com/davewalker5/ReefTag/blob/main/diagrams/database-schema.png" alt="ReefTag database entity relationship diagram" width="100%">
 
 
-The model contains five principal entities:
+The model contains size principal entities:
 
 | Table Name               | Description                                                                                   |
 | ------------------------ | --------------------------------------------------------------------------------------------- |
-| `IMAGE`                  | a image with saved observations or examination status, including its footage date             |
-| `SPECIES`                | a reusable species-catalogue entry, with common and scientific names and an optional category |
-| `CATEGORY`               | a named category that may be assigned to multiple species                                     |
-| `IDENTIFICATION`         | one identified individual at a recorded position within one image                             |
-| `PENDING_IDENTIFICATION` | one animal that has been marked in a image but not yet identified                             |
+| `FOLDER`                 | A folder containing images                                                                    |
+| `IMAGE`                  | A image with saved observations or examination status, including its footage date             |
+| `SPECIES`                | A reusable species-catalogue entry, with common and scientific names and an optional category |
+| `CATEGORY`               | A named category that may be assigned to multiple species                                     |
+| `IDENTIFICATION`         | One identified individual at a recorded position within one image                             |
+| `PENDING_IDENTIFICATION` | One animal that has been marked in a image but not yet identified                             |
 
 - An `IMAGE` can have many `IDENTIFICATION` and `PENDING_IDENTIFICATION` records
 - A `SPECIES` can be referred to by many `IDENTIFICATION` records
@@ -21,14 +22,24 @@ The model contains five principal entities:
 - Each `IDENTIFICATION` references exactly one `IMAGE` and one `SPECIES`
 - Each `PENDING_IDENTIFICATION` references one `IMAGE` and has no species assigned
 
+## FOLDER
+
+| Field                | Meaning                                                                                         |
+| -------------------- | ----------------------------------------------------------------------------------------------- |
+| `id`                 | SQLite-generated integer primary key                                                            |
+| `Path`               | Full path to the folder                                                                         |
+| `Date`               | Default footage date for images in this folder, recorded as a date value in `YYYY-MM-DD` format |
+| `FurtherExamination` | 0 or 1, indicating whether the image has been flagged for further examination                   |
+
 ## IMAGE
 
-| Field                | Meaning                                                                                       |
-| -------------------- | --------------------------------------------------------------------------------------------- |
-| `id`                 | SQLite-generated integer primary key                                                          |
-| `Name`               | Resolved absolute image path, **including filename and extension**; the image's identity      |
-| `Date`               | Original footage date, recorded as a date value (ISO `YYYY-MM-DD` was specified in the brief) |
-| `FurtherExamination` | 0 or 1, indicating whether the image has been flagged for further examination                 |
+| Field                | Meaning                                                                                                         |
+| -------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `id`                 | SQLite-generated integer primary key                                                                            |
+| `Name`               | Image filename and extension                                                                                    |
+| `Date`               | Original footage date, recorded as a date value in `YYYY-MM-DD` format                                          |
+| `FurtherExamination` | 0 or 1, indicating whether the image has been flagged for further examination                                   |
+| `FolderId`           | Integer foreign key referencing `FOLDER.id` and linking to the record for the folder where the image is located |
 
 - Images with matching filenames in different folders have separate `IMAGE` records
 - Adding a pending identification sets `FurtherExamination` to `1`
@@ -109,6 +120,7 @@ The intended relationships are:
 
 | Relationship                       | Cardinality                       | Purpose                                                              |
 | ---------------------------------- | --------------------------------- | -------------------------------------------------------------------- |
+| `FOLDER` → `IMAGE`                 | One to many                       | A folder may contain multiple images                                 |
 | `IMAGE` → `IDENTIFICATION`         | One to many                       | A image may contain several annotated fish                           |
 | `SPECIES` → `IDENTIFICATION`       | One to many                       | One species may appear in many observations                          |
 | `CATEGORY` → `SPECIES`             | One to many (optional on species) | A category can classify many species; a species can have no category |
