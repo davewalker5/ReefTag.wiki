@@ -53,7 +53,7 @@ The transfer creates one sighting per species, location and day, not one sightin
 
 - **[[Installation and Development Environment|Installation-and-Development-Environment]]** — obtain the project, create a virtual environment, configure SQLite and run the application
 - **[[User Guide|User-Guide]]** — illustrated guide to the complete image-identification workflow
-- **[[Folder Mapping and Image Path Recovery|Folder-Mapping-and-Image-Path-Recovery]]** — reconnect observations to moved folders, or postpone recovery safely
+- **[[Folder Management and Image Path Recovery|Folder-Management-and-Image-Path-Recovery]]** — reconnect observations to moved folders
 - **[[Nature Recorder Transfer|Nature-Recorder-Transfer]]** — transfer identified species and sightings to Nature Recorder from the command line
 - **[[Database Schema|Database-Schema]]** — entities, relationships, image identity and migration management
 
