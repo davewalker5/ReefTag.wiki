@@ -27,7 +27,7 @@ The following controls underneath the preview window allow you to adjust the ima
 
 When zoomed in, the horizontal and vertical scroll bars can be used to pan around the image. The preview also supports right-click-and-drag to pan around the image.
 
-The coordinates of saved fish markers are anchored to the original image, so zooming, panning and resizing the window do not change their recorded positions.
+The coordinates of saved markers are anchored to the original image, so zooming, panning and resizing the window do not change their recorded positions.
 
 ## Identify an Animal
 
@@ -39,7 +39,7 @@ The coordinates of saved fish markers are anchored to the original image, so zoo
 4. Alternatively, to create a new species, enter the common name and scientific name and select an optional category
 5. Click _OK_ to save the identification or _Cancel_ to abandon the changes
 
-A numbered marker appears at the clicked position, and the identification appears in the _Current Image_ table. The same species can be used for several fish in one image or across multiple images so, for example, two Moorish idols may be markers _1_ and _2_, both referring to _Zanclus cornutus_.
+A numbered marker appears at the clicked position, and the identification appears in the _Current Image_ table. The same species can be used for several animals in one image or across multiple images so, for example, two Moorish idols may be markers _1_ and _2_, both referring to _Zanclus cornutus_.
 
 ## Mark an Animal as Unknown
 
