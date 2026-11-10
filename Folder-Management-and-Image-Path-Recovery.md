@@ -1,96 +1,60 @@
-The _Folder Management_ window is used to manage the folders associated with recorded images, check image availability, update folder locations and maintain default footage dates.
-
 If a folder is moved, renamed or temporarily disconnected, _Folder Management_ allows you to reconnect saved image records to their new location without losing the associated identification data.
 
-Note that the functionality updates the information stored in _ReefTag's_ database only - it does not move, copy, rename or modify image files on disk.
-
-## The Folder Management Window
-
-Select _Tools → Manage Folders_ to open the Folder Management window. It provides a consolidated view of all the folders registered in _ReefTag_, together with their default dates and image availability:
+Select _Tools → Manage Folders_ to see the registered folders:
 
 <img src="https://github.com/davewalker5/ReefTag/blob/main/diagrams/folder-management.png" alt="ReefTag Folder Management" width="100%">
 
-The following information is displayed:
-
-| Column         | Description                                                                   |
-| -------------- | ----------------------------------------------------------------------------- |
-| Status         | An indicator showing the availability of the folder and its associated images |
-| Path           | The current filesystem location of the folder                                 |
-| Date           | The default footage date associated with the folder                           |
-| Images         | The number of image records associated with the folder                        |
-| Missing        | The number of associated images that cannot be found                          |
-| Current Folder | An arrow identifies the currently selected folder, if any                     |
+| Column         | Description                                                           |
+| -------------- | --------------------------------------------------------------------- |
+| Status         | Folder and associated-image availability indicator                    |
+| Path           | Folder path                                                           |
+| Location       | Name of the geographical location assigned to the folder, if any      |
+| Date           | Observation date shared by the images in that folder                  |
+| Images         | Number of image records associated with the folder                    |
+| Missing        | Number of registered image files that cannot be found                 |
+| Current Folder | Arrow indicating the folder currently open in the main window, if any |
 
 ### Folder Status Indicators
 
-When the window opens, _ReefTag_ validates each registered folder and checks the availability of its associated images. Three status indicators are used:
+On opening the window, _ReefTag_ validates the registered folders and their expected images:
 
-| Indicator                | Meaning                                                                |
-| ------------------------ | ---------------------------------------------------------------------- |
-| 🟢 ✓ Green tick           | The folder is accessible and all expected images are present           |
-| 🟡 ? Yellow question mark | The folder contains some, but not all, of its expected images          |
-| 🔴 * Red asterisk         | None of the expected images can be found, or the folder is unavailable |
+| Indicator                | Meaning                                                     |
+| ------------------------ | ----------------------------------------------------------- |
+| Green tick (✓)           | Folder accessible and all expected images present           |
+| Yellow question mark (?) | Some, but not all, expected images are present              |
+| Red asterisk (*)         | Folder unavailable or none of the expected images are found |
 
-For example, a folder containing 100 registered images, of which 5 are missing, would display:
+For example, a folder with 100 registered images and five missing images shows `images` as 100, `missing` as 5 and the status indicator as a yellow question mark.
 
-- Images: 100
-- Missing: 5
-- Status: Yellow question mark
+## Editing Folder Details
 
-This makes it possible to identify incomplete or inaccessible image collections at a glance.
+Double-click anywhere on a folder's row in the table to open the _Folder Editor_:
 
-## Changing a Folder Location
+<img src="https://github.com/davewalker5/ReefTag/blob/main/diagrams/folder-editor.png" alt="ReefTag Folder Editor" width="100%">
 
-1. Double-click the _Path_ for the folder in the _Folder Management Window_
-2. Use the folder selection dialog to choose the replacement directory
-3. _ReefTag_ validates the selected directory against the expected image filenames
-4. Once the replacement is accepted, the changes are saved immediately
+Use the `...` button to select the replacement folder. The replacement folder path is validated as follows:
 
-### Folder Validation
+| Validation result           | Outcome                                                          |
+| --------------------------- | ---------------------------------------------------------------- |
+| All expected images present | Replacement accepted                                             |
+| Some images missing         | Partial match reported, with an option to proceed or cancel      |
+| No expected images present  | Replacement rejected                                             |
+| Conflicting image paths     | Replacement rejected to prevent collisions with existing records |
 
-When a replacement folder is selected, _ReefTag_ applies the following folder-validation logic:
+Note that updating a folder path changes the information stored in _ReefTag's_ database only - it does not move, copy, rename or modify image files on disk.
 
-| Validation Result                | Outcome                                                                                                                            |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| All Expected Images Are Present  | The mapping is accepted and the stored path is updated                                                                             |
-| Some Expected Images Are Missing | The partial match is reported and the option given to apply or cancel the replacement                                              |
-| No Expected Images Are Present   | The replacement folder is rejected                                                                                                 |
-| Conflicting Image Paths          | If a replacement folder would produce image paths that conflict with existing database records, the replacement folder is rejected |
+Use the _Location_ drop-down to specify the geographical location associated with the folder and the date picker to set the observation date.
 
-## Changing a Default Date
-
-Each registered folder has an associated default footage date that can be maintained directly from the _Folder Management_ window:
-
-1. Double-click the _Date_ for the folder in the _Folder Management Window_
-2. Select the required date using the date picker
-3. The new default date is saved immediately
+Available locations are created and edited separately through _Tools → Manage Locations_ - see [[Geographical Location Management|Geographical-Location-Management]] for details.
 
 ## Automatic Checks at Startup
 
-_ReefTag_ checks the integrity of its registered folders when the application starts.
-
-If all folder locations are valid, startup proceeds normally but if a problem is detected, the Folder Management window is displayed, allowing the affected folders to be reviewed and corrected.
-
-Folder mapping problems do not require the underlying image or identification records to be modified or deleted.
+_ReefTag_ checks the availability of its registered folders on startup. If it detects a problem, it opens _Folder Management_ automatically so affected folders can be inspected or corrected.
 
 ## Preservation of Observations
 
-Changing a folder location updates the stored filesystem references only and preserves the following information:
+Folder remapping preserves image records, identification markers, unknown markers and _Further Examination_ flags. Folder dates and location assignments remain associated with the folder unless you explicitly edit them.
 
-- Image records and their identifiers
-- Original footage dates
-- Species identifications
-- Unknown markers
-- Further Examination flags
+## Older Filename-Only Records
 
-## Limitations and Special Cases
-
-### Temporarily Unavailable Folders
-
-A folder may be inaccessible because an external drive is disconnected, a network location is unavailable or filesystem permissions have changed.
-
-In these cases, restoring access to the original folder may be preferable to selecting a replacement.
-
-### Older Filename-Only Records
-
-Before version 1.5.0, _ReefTag_ stored only image filenames and extensions, without their full directory paths. These records do not contain sufficient information to determine their original folder locations automatically and a manual database update will be required to migrate these records to the later format.
+Before version 1.5.0, _ReefTag_ stored only filenames and extensions, without sufficient path information to recover the source folder automatically. Such records may require manual database correction before they can be reconciled with the newer folder-based model.
