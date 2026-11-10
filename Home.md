@@ -1,60 +1,51 @@
 <img src="https://github.com/davewalker5/ReefTag/blob/main/diagrams/main-window.png" alt="ReefTag Main Window" width="100%">
 
-_ReefTag_ is a small Python desktop application for examining underwater images and recording the marine wildlife visible in them. It combines an image viewer, point annotations and a reusable species catalogue in a single interface.
+_ReefTag_ is a small Python desktop application for examining underwater images and recording the marine wildlife visible in them. It combines an image viewer, point-and-click annotations and a reusable species catalogue.
 
 Identified species can also be transferred to _Nature Recorder_ as dated wildlife sightings for subsequent analysis and reporting.
 
-The application grew out of an October 2026 visit to the Maldives and the subsequent work with GoPro footage. _ReefFrame_ was developed to prepare and enhance that footage; _FishTrack_ explores the detection and tracking of fish in video. ReefTag addresses a different, simpler question:
+The application is part of a series of small software projects inspired by a requirement to process underwater video footage:
 
-> Which species are visible in a still image, and where are they?
+- _ReefFrame_ enhances and stabilises underwater footage
+- _FishTrack_ explores the detection and tracking of fish within video sequences
+- _ReefTag_ provides a simple, interactive workspace for examining still images, identifying individual fish and building a catalogue of the species encountered
 
-It is deliberately human-operated and does not automatically detect or identify fish. You make the identification; the application records the species and location for future reference. If you cannot identify a fish immediately, you can mark its location as unknown and return to it later.
+It is intended to be a small, practical cataloguing tool, supporting the process of examining representative frames from video footage, making manual identifications and maintaining an organised record of what has been observed.
 
-## What can ReefTag do?
+## What can _ReefTag_ do?
 
-- Open a local folder of PNG or JPEG images and browse the images
-- Inspect details using preview-only brightness adjustment, zoom and panning
-- Click individual fish to add numbered markers for identified fish, or red question-mark markers for fish not yet identified
-- Assign existing species or add new common and scientific names, with an optional species category
-- Maintain categories and edit the names and category assigned to catalogue species
-- Review, edit and delete identifications, and convert unknown markers into identified fish when a species is established
-- Filter the image list by a species in the catalogue to find and browse images containing that species
-- See which images have already been tagged, and flag images that need further examination
-- Automatically flag images containing unknown fish for further examination
-- Transfer species categories, identified species and sightings for a selected date to an existing _Nature Recorder_ database, avoiding duplicate sightings
+| Feature                        | Description                                                                                                                                                   |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Browse Photographs             | Browse PNG and JPEG images in the currently selected folder, adjust brightness, zoom and pan using scrollbars or drag controls without changing the originals |
+| Point-and-Click Annotations    | Mark individual animals at their image positions using a point-and-click interface                                                                            |
+| Flag Unknown Animals           | Mark unidentified individuals and flag images for further examination                                                                                         |
+| Species Catalogue              | Maintain a species catalogue, holding the common and scientific names for each species and organising species into categories                                 |
+| Species Filter                 | Filter images in the currently selected folder by an identified species to view or revise saved annotations                                                   |
+| Species Search                 | Search for identified species across the database and browse matching images                                                                                  |
+| Geographical Locations         | Maintain a catalogue of observation locations with names, regions, countries and optional latitude and longitude                                              |
+| Folder Management              | Manage folder paths, footage dates and associated geographical locations, check image availability and remap folders that have been moved                     |
+| Import and Export Observations | Import/export species identifications in CSV format                                                                                                           |
+| Nature Recorder Tranfer        | Transfer sightings from the _ReefTag_ database to _Nature Recorder_                                                                                           |
 
 ## A Typical Workflow
 
-1. Choose a folder containing images and, if prompted, set its default footage date. _ReefTag_ remembers the date for that folder
-2. Select an image, check its _Footage Date_ and adjust its preview if needed. Existing image records retain their recorded dates; new images initially use the folder default
-3. Click an animal, then select or enter its species and, optionally, a category. If you cannot identify it, choose _Unknown_ to mark its position for later investigation
-4. Repeat for other individuals in the image, including any that remain unidentified
-5. Return to unknown markers when you have more information and either identify or delete them
-6. Use the filter icon beside a species in the _All Species_ table to show only images containing an identification of that species; browse the matching images and click the icon again to clear the filter
-7. Use _Tools → Manage Categories_ to maintain the category list, or double-click an entry in _All Species_ to edit its names or category
-8. Continue through the folder. Saved annotations, including unknown markers, appear when an image is revisited
-9. When ready, run the separate [[Nature Recorder Transfer|Nature-Recorder-Transfer]] command to record the identified species as sightings for a chosen date and location in _Nature Recorder_
+1. Select a folder containing underwater photographs and set its footage date
+2. Choose an image and examine it, adjusting brightness or zoom as necessary
+3. Click on an animal and select an existing species or enter its common and scientific names, optionally assigning a category
+4. If you cannot identify the animal yet, mark it as unknown and return to it later
+5. Repeat for other animals, then move on to the next photograph
 
-Markers identify individual observations, not just species — two Moorish idols in the same image can have two numbered markers referencing the same species record. Unknown fish are shown with unnumbered red question marks and automatically keep the image flagged for **Further Examination**.
-
-Species filtering remains active as you select different images, but is cleared when _ReefTag_ is restarted.
-
-To revise the default date for the current folder, choose _Tools → Set Default Date_. To change just one image’s date, select that image and edit _Footage Date_. See [[User Guide|User-Guide]] for details.
-
-### Transferring Sightings to Nature Recorder
-
-The optional transfer command takes identified species from images dated on a specified day and records them in _Nature Recorder_ under a chosen existing location.
-
-It creates missing categories and species where appropriate, checks species-name consistency and skips sightings already recorded for the same species, location and date. Identifications belonging to species without a category are reported but not transferred.
-
-The transfer creates one sighting per species, location and day, not one sighting per image marker. Individual counts and marker positions are not transferred. See [[Nature Recorder Transfer|Nature-Recorder-Transfer]] for prerequisites, commands and transfer behaviour.
+Identified animals are annotated with numbered markers, while those that are unidentified are marked with question marks. The underlying photograph remains unchanged.
 
 ## Wiki Contents
 
 - **[[Installation and Development Environment|Installation-and-Development-Environment]]** — obtain the project, create a virtual environment, configure SQLite and run the application
 - **[[User Guide|User-Guide]]** — illustrated guide to the complete image-identification workflow
-- **[[Folder Management and Image Path Recovery|Folder-Management-and-Image-Path-Recovery]]** — reconnect observations to moved folders
+- **[[Folder Management and Image Path Recovery|Folder-Management-and-Image-Path-Recovery]]** — edit folder dates and locations and reconnect moved folders
+- **[[Geographical Location Management|Geographical-Location-Management]]** — maintain a directory of observation locations with region, country, latitude and longitude
+- **[[Species Search|Species-Search]]** — find species identifications across the database
+- **[[Importing and Exporting Data|Importing-and-Exporting-Data]]** — exchange observations and location details using CSV
 - **[[Nature Recorder Transfer|Nature-Recorder-Transfer]]** — transfer identified species and sightings to Nature Recorder from the command line
-- **[[Database Schema|Database-Schema]]** — entities, relationships, image identity and migration management
+- **[[Database Schema|Database-Schema]]** — entities, relationships and migration management
 
 For defects and suggestions, use the repository's [GitHub Issues](https://github.com/davewalker5/ReefTag/issues) page.
