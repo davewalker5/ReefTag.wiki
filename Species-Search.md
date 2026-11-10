@@ -11,7 +11,7 @@ Use the _Species_ dropdown on the search window to select the species of interes
 | Column  | Description                                                         |
 | ------- | ------------------------------------------------------------------- |
 | `Image` | Filename of the image containing the selected species               |
-| `Date`  | Date of the original observation                                    |
+| `Date`  | Footage date inherited from the image’s folder                      |
 | `Count` | Number of identifications of the selected species within that image |
 
 The table can be sorted using its column headings.
