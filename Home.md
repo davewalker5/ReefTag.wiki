@@ -40,7 +40,7 @@ Identified animals are annotated with numbered markers, while those that are uni
 ## Wiki Contents
 
 - **[[Installation and Development Environment|Installation-and-Development-Environment]]** — obtain the project, create a virtual environment, configure SQLite and run the application
-- **[[User Guide|User-Guide]]** — illustrated guide to the complete image-identification workflow
+- **[[Identification Workflow|Identification-Workflow]]** — illustrated guide to the complete image-identification workflow
 - **[[Folder Management and Image Path Recovery|Folder-Management-and-Image-Path-Recovery]]** — edit folder dates and locations and reconnect moved folders
 - **[[Geographical Location Management|Geographical-Location-Management]]** — maintain a directory of observation locations with region, country, latitude and longitude
 - **[[Species Search|Species-Search]]** — find species identifications across the database
