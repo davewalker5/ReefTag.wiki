@@ -7,8 +7,8 @@ Identified species can also be transferred to _Nature Recorder_ as dated wildlif
 The application is part of a series of small software projects inspired by a requirement to process underwater video footage:
 
 - _ReefFrame_ enhances and stabilises underwater footage
-- _FishTrack_ explores the detection and tracking of fish within video sequences
-- _ReefTag_ provides a simple, interactive workspace for examining still images, identifying individual fish and building a catalogue of the species encountered
+- _FishTrack_ explores the detection and tracking of marina animals within video sequences
+- _ReefTag_ provides a simple, interactive workspace for examining still images, identifying individual animals and building a catalogue of the species encountered
 
 It is intended to be a small, practical cataloguing tool, supporting the process of examining representative frames from video footage, making manual identifications and maintaining an organised record of what has been observed.
 
